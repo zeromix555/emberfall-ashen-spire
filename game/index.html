@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBERFALL — Cards of the Ashen Spire</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg" width="1280" height="800"></canvas>
+<div id="vignette"></div>
+
+<header id="topbar">
+  <div class="brand"><span class="brand-flame">◆</span> EMBERFALL</div>
+  <div class="top-stats">
+    <span class="stat" id="stat-hp" title="Health">♥ <b>72/72</b></span>
+    <span class="stat gold" id="stat-gold" title="Gold">● <b>99</b></span>
+    <span class="stat" id="stat-floor" title="Floor">Floor <b>1</b></span>
+    <span class="stat" id="stat-deck" title="View deck (D)">🂠 Deck <b>10</b></span>
+    <span class="stat relics" id="stat-relics" title="Relics"></span>
+  </div>
+  <div class="top-actions">
+    <button id="btn-map" class="chip">Map <kbd>M</kbd></button>
+    <button id="btn-sound" class="chip">Sound <kbd>S</kbd></button>
+    <button id="btn-help" class="chip">Help <kbd>H</kbd></button>
+  </div>
+</header>
+
+<main id="stage">
+  <!-- MENU -->
+  <section id="screen-menu" class="screen">
+    <div class="menu-card">
+      <div class="menu-kicker">A ROGUELIKE DECKBUILDER</div>
+      <h1 class="menu-title">EMBER<span>FALL</span></h1>
+      <p class="menu-sub">Cards of the Ashen Spire</p>
+      <p class="menu-lore">The spire burned a hundred years ago, yet its ash still falls upward.
+      You are the last <b>Kindler</b> — climb eight floors of cinder knights, glass moths and
+      bell-wraiths, drafting a deck from the fire itself, and ring the drowned bell at the summit
+      before your own ember goes out.</p>
+      <div class="menu-feats">
+        <div><b>30+</b><span>original cards</span></div>
+        <div><b>8</b><span>floors, one boss</span></div>
+        <div><b>12</b><span>relics to claim</span></div>
+        <div><b>∞</b><span>seeded runs</span></div>
+      </div>
+      <button id="btn-start" class="big-btn">Begin the Ascent</button>
+      <div class="menu-seed">Seed <input id="seed-input" size="10" spellcheck="false"> <button id="btn-random-seed" class="chip">random</button></div>
+      <p class="menu-keys">Mouse to play cards · <kbd>1</kbd>–<kbd>9</kbd> select · <kbd>E</kbd> end turn · <kbd>D</kbd> deck · <kbd>M</kbd> map</p>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section id="screen-map" class="screen hidden">
+    <div class="panel map-panel">
+      <h2>The Ashen Spire</h2>
+      <p class="panel-sub">Choose your next room. Every path ends at the Drowned Bell.</p>
+      <div id="map-wrap"><svg id="map-svg" viewBox="0 0 760 520"></svg><div id="map-nodes"></div></div>
+      <div class="map-legend">
+        <span>⚔ Battle</span><span>☠ Elite</span><span>✦ Event</span><span>⌂ Rest</span><span>⚖ Shop</span><span>♛ Boss</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BATTLE -->
+  <section id="screen-battle" class="screen hidden">
+    <div id="battle-field">
+      <div id="hero"></div>
+      <div id="enemies"></div>
+      <div id="fx-layer"></div>
+      <div id="banner" class="hidden"></div>
+    </div>
+    <div id="battle-bottom">
+      <div id="piles">
+        <div class="pile" id="pile-draw" title="Draw pile"><div class="pile-card back"></div><span id="draw-count">5</span><label>Draw</label></div>
+        <div class="pile" id="pile-discard" title="Discard pile"><div class="pile-card disc"></div><span id="discard-count">0</span><label>Discard</label></div>
+        <div class="pile" id="pile-exhaust" title="Exhausted"><div class="pile-card exh"></div><span id="exhaust-count">0</span><label>Exhaust</label></div>
+      </div>
+      <div id="energy-wrap" title="Energy">
+        <div id="energy-orb"><span id="energy-now">3</span><small>/ <span id="energy-max">3</span></small></div>
+        <label>Energy</label>
+      </div>
+      <div id="hand"></div>
+      <div id="turn-wrap">
+        <div id="turn-label">Your turn</div>
+        <button id="btn-end" class="big-btn small">End Turn <kbd>E</kbd></button>
+        <div id="potions"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REWARD / CHOICE -->
+  <section id="screen-choice" class="screen hidden">
+    <div class="panel choice-panel">
+      <h2 id="choice-title">Victory</h2>
+      <p class="panel-sub" id="choice-sub"></p>
+      <div id="choice-body"></div>
+      <div id="choice-actions"></div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="screen-end" class="screen hidden">
+    <div class="panel end-panel">
+      <div class="menu-kicker" id="end-kicker">THE EMBER FADES</div>
+      <h2 id="end-title">You fell on floor 3</h2>
+      <p class="panel-sub" id="end-sub"></p>
+      <div id="end-stats"></div>
+      <div id="end-deck"></div>
+      <button id="btn-again" class="big-btn">Kindle a New Run</button>
+    </div>
+  </section>
+</main>
+
+<div id="overlay" class="hidden"><div class="panel overlay-panel"><h2 id="overlay-title"></h2><div id="overlay-body"></div><button id="overlay-close" class="big-btn small">Close</button></div></div>
+<div id="toast" class="hidden"></div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
