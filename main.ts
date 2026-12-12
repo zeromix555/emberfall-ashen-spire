@@ -6,6 +6,8 @@
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 // Play it locally with `node serve.ts`, then open http://localhost:8080.
+// The run: eight floors up a branching map, a deck drafted card by card, enemies whose
+// intents are telegraphed above their heads, and the Keeper of the Drowned Bell at the top.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
